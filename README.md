@@ -1,124 +1,186 @@
-# Sri Lanka Tour Guides
+# Sri Lanka Tour Guides Directory Map
 
-A beautiful and interactive web application for planning tour itineraries in Sri Lanka. Create your journey by adding destinations and visualizing routes on Google Maps with the help of Sri Lanka Tour Guides.
+A comprehensive web application for visualizing and filtering SLTDA (Sri Lanka Tourism Development Authority) registered tour guides on an interactive Google Maps interface.
 
 ## Features
 
-- **Interactive Sri Lankan Map**: Fully focused Google Map view centered on Sri Lanka
-- **Add Destinations**: Easy location search with autocomplete (restricted to Sri Lankan locations)
-- **Journey Visualization**: Automatically draws routes connecting your destinations
-- **Numbered Markers**: Clear sequence indicators for your journey
-- **Route Optimization**: Automatically optimize your route for the shortest travel distance
-- **Responsive Design**: Works on both desktop and mobile devices
-- **Beautiful UI**: Modern gradient design with smooth animations
+### Core Functionality
+- **Interactive Map Display**: Google Maps centered on Sri Lanka showing all registered tour guides
+- **Real-time Data Loading**: Fetches tour guide data from CSV hosted on GitHub
+- **Smart Filtering System**: Multi-criteria filtering for better search results
+- **Responsive Design**: Works seamlessly on desktop, tablet, and mobile devices
+
+### Filtering Capabilities
+- 🔍 **Search**: Find guides by name or registration number
+- 📂 **Category Filter**: Filter by National, Regional, or other categories
+- 🌐 **Language Filter**: Filter by languages spoken (English, German, French, Japanese, etc.)
+- ✅ **Validity Status**: Filter by Valid, Expiring Soon, or Expired credentials
+
+### Tour Guide Information Displayed
+- Profile Image
+- Full Name
+- Registration Number
+- Category (National/Regional)
+- Languages Spoken
+- Contact Information (Phone & Email with click-to-call/email)
+- Physical Address
+- Validity Status with color coding
+
+### Map Features
+- **Custom Markers**: Each tour guide location marked on the map
+- **Info Windows**: Click markers to view detailed guide information
+- **Auto Geocoding**: Automatic conversion of addresses to map coordinates
+- **Zoom & Pan**: Interactive map controls
+- **Fullscreen Mode**: Dedicated filtering panel in fullscreen view
+
+### User Interface
+- **Left Panel (35%)**: Filters and guide list
+  - Statistics dashboard (Total/Filtered count)
+  - Search bar
+  - Category, Language, and Validity filters
+  - Scrollable list of guide cards
+  
+- **Right Panel (65%)**: Interactive map
+  - Full Google Maps integration
+  - Markers for each filtered guide
+  - Fullscreen control
+  
+- **Fullscreen Panel**: Compact filter panel for fullscreen map mode
+
+### Data Management
+- **CSV Data Source**: https://github.com/chiranperera/sarisara-lanka-tour-guides-directory
+- **Real-time Updates**: Refresh button to reload latest data
+- **Efficient Geocoding**: Addresses converted to coordinates with rate limiting
+- **Error Handling**: Graceful fallback for failed geocoding
+
+## Technical Stack
+
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript (ES6+)
+- **Map API**: Google Maps JavaScript API
+- **Data Format**: CSV (parsed client-side)
+- **Geocoding**: Google Maps Geocoding API
+- **Responsive**: CSS Flexbox with media queries
 
 ## Setup Instructions
 
-### 1. Get a Google Maps API Key
+### 1. Google Maps API Key
 
 1. Go to [Google Cloud Console](https://console.cloud.google.com/)
-2. Create a new project or select an existing one
-3. Enable the following APIs:
+2. Create a new project
+3. Enable these APIs:
    - Maps JavaScript API
-   - Places API
-   - Directions API
    - Geocoding API
-4. Create credentials (API Key)
-5. Copy your API key
+   - Places API (optional)
+4. Create API credentials
+5. Update the API key in `index.html`:
 
-### 2. Configure the Application
+```html
+<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap"></script>
+```
 
-1. Open `index.html` in a text editor
-2. Find this line (near the bottom):
-   ```html
-   <script src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&libraries=places"></script>
-   ```
-3. Replace `YOUR_API_KEY` with your actual Google Maps API key
+### 2. CSV Data Source
+
+The application loads data from:
+```
+https://raw.githubusercontent.com/chiranperera/sarisara-lanka-tour-guides-directory/main/Sample_Data_20_National_Tour%20Guides%20-%20National_Tour%20Guides.csv
+```
+
+**CSV Format Required:**
+```
+Name,Image,Category,Language,Phone_Number,Address,Reg_Number,Email_Address,Validity
+```
 
 ### 3. Run the Application
 
-#### Option 1: Simple HTTP Server (Python)
+**Option 1: Simple HTTP Server**
 ```bash
 # Python 3
 python -m http.server 8000
 
-# Python 2
-python -m SimpleHTTPServer 8000
-```
-Then open `http://localhost:8000` in your browser
-
-#### Option 2: Node.js HTTP Server
-```bash
-# Install http-server globally
-npm install -g http-server
-
-# Run server
-http-server -p 8000
-```
-Then open `http://localhost:8000` in your browser
-
-#### Option 3: VS Code Live Server
-1. Install "Live Server" extension in VS Code
-2. Right-click on `index.html`
-3. Select "Open with Live Server"
-
-## How to Use
-
-1. **Add a Destination**:
-   - Type a location name in Sri Lanka (e.g., "Colombo", "Kandy", "Galle")
-   - Select from autocomplete suggestions or press Enter/Click "Add Location"
-   - The location will be added to your itinerary and marked on the map
-
-2. **View Your Journey**:
-   - As you add locations, they appear in the "Your Itinerary" section
-   - Routes are automatically drawn connecting all locations in order
-   - Markers are numbered to show the sequence
-
-3. **Manage Locations**:
-   - Click "Remove" on any location to delete it from your itinerary
-   - Click "Clear All" to start fresh
-   - Click "Optimize Route" to reorder waypoints for the shortest path
-
-4. **Interact with the Map**:
-   - Zoom in/out using controls or mouse wheel
-   - Pan around by clicking and dragging
-   - Toggle map types (satellite, terrain) using map controls
-
-## File Structure
-
-```
-sri-lanka-tour-guides/
-├── index.html      # Main HTML structure
-├── styles.css      # Styling and layout
-├── script.js       # JavaScript functionality
-└── README.md       # This file
+# Node.js
+npx http-server -p 8000
 ```
 
-## Features Breakdown
+**Option 2: Direct File Open**
+Simply open `index.html` in a modern web browser
 
-### Map Section (Top 60%)
-- Full Google Maps integration
-- Centered on Sri Lanka (coordinates: 7.8731°N, 80.7718°E)
-- Interactive markers with numbers
-- Route visualization with purple polylines
-- Default zoom level optimized for Sri Lanka
+**Option 3: Deploy to Hosting**
+- Vercel
+- Netlify
+- GitHub Pages
+- Any static hosting service
 
-### Input Section (Bottom 40%)
-- Beautiful gradient background
-- Location search with autocomplete
-- Live itinerary list with numbered destinations
-- Quick action buttons (Clear All, Optimize Route)
-- Responsive design for mobile devices
+## Usage Guide
 
-## Technologies Used
+### Filtering Tour Guides
 
-- HTML5
-- CSS3 (Flexbox, Gradients, Animations)
-- Vanilla JavaScript (ES6+)
-- Google Maps JavaScript API
-- Google Places API
-- Google Directions API
-- Google Geocoding API
+1. **Search**: Type in the search box to find guides by name or registration number
+2. **Category**: Click category chips to filter by guide type
+3. **Languages**: Select one or more languages to find multilingual guides
+4. **Validity**: Filter by credential status (Valid, Expiring Soon, Expired)
+5. **Clear Filters**: Reset all filters to show all guides
+
+### Viewing Guide Details
+
+- **Click on a guide card** in the left panel to center the map on their location
+- **Click on a map marker** to view guide details in an info window
+- **Use fullscreen mode** for immersive map experience with filtering panel overlay
+
+### Updating Data
+
+- Click the **"🔄 Refresh Data"** button to reload from CSV source
+- Ensure your CSV follows the required format
+- Geocoding happens automatically after data load
+
+## Customization
+
+### Changing Data Source
+
+Update the `CSV_URL` constant in the JavaScript:
+
+```javascript
+const CSV_URL = 'https://your-github-repo/your-data.csv';
+```
+
+### Styling
+
+Modify the CSS variables in `<style>` section:
+- Colors: Search for `#000000` (black) and `#ffffff` (white)
+- Fonts: Update `font-family` properties
+- Layout: Adjust `.filter-panel` width (default 35%)
+
+### Map Settings
+
+```javascript
+map = new google.maps.Map(document.getElementById('map'), {
+    center: SRI_LANKA_CENTER,  // Change center coordinates
+    zoom: 8,                    // Default zoom level
+    minZoom: 7,                 // Minimum zoom
+    maxZoom: 18                 // Maximum zoom
+});
+```
+
+## Features in Detail
+
+### Validity Status Logic
+
+- **Valid**: More than 90 days until expiration (Green)
+- **Expiring Soon**: Less than 90 days until expiration (Orange)
+- **Expired**: Past expiration date (Red)
+
+### Geocoding
+
+- Addresses are geocoded on initial load
+- 300ms delay between requests to avoid rate limiting
+- Failed geocoding uses random Sri Lanka coordinates as fallback
+- Coordinates cached for session duration
+
+### Filter Behavior
+
+- **Multi-select**: Multiple filters can be active simultaneously
+- **AND Logic**: Guides must match ALL active filters
+- **Real-time**: Results update instantly as you filter
+- **Persistent**: Filters sync between main and fullscreen panels
 
 ## Browser Support
 
@@ -127,32 +189,66 @@ sri-lanka-tour-guides/
 - Safari
 - Edge
 - Opera
+- Mobile browsers
 
-## Tips
+## Performance Considerations
 
-- Use specific location names for better accuracy (e.g., "Sigiriya Rock Fortress" instead of just "Sigiriya")
-- The autocomplete feature helps you find exact locations in Sri Lanka
-- Routes are calculated for driving directions
-- Optimize route works best with 3+ destinations
-- Keep your API key secure and don't commit it to public repositories
+- **Lazy Loading**: Markers created only for filtered results
+- **Geocoding Throttling**: 300ms delay prevents API rate limiting
+- **Efficient Rendering**: Only visible guides rendered in list
+- **Memory Management**: Old markers removed before creating new ones
+
+## Troubleshooting
+
+### Guides Not Appearing on Map
+- Check browser console for errors
+- Verify Google Maps API key is valid
+- Ensure CSV data is accessible
+- Check geocoding quota limits
+
+### CSV Loading Issues
+- Verify CSV URL is correct and publicly accessible
+- Check CSV format matches required structure
+- Ensure CORS headers allow cross-origin requests
+
+### Slow Performance
+- Reduce number of guides being displayed
+- Use filters to limit active markers
+- Check network speed for CSV download
 
 ## Future Enhancements
 
-- Save/load itineraries
-- Export itinerary as PDF
-- Distance and duration calculations
-- Multiple travel modes (walking, transit)
-- Custom marker icons
-- Share itinerary via link
-- Print-friendly view
+- [ ] Export filtered results to CSV/PDF
+- [ ] Share guide profiles via link
+- [ ] Advanced search with multiple fields
+- [ ] Sort options (by name, validity, distance)
+- [ ] Clustering for high-density areas
+- [ ] Favorite guides functionality
+- [ ] Integration with booking systems
+- [ ] Multi-language interface
+- [ ] Print-friendly view
+- [ ] Offline mode with cached data
 
 ## License
 
-MIT License - feel free to use and modify for your projects!
+MIT License - Free to use and modify
 
 ## Support
 
-For issues or questions, please refer to the Google Maps Platform documentation:
-- [Maps JavaScript API](https://developers.google.com/maps/documentation/javascript)
-- [Places API](https://developers.google.com/maps/documentation/places/web-service)
-- [Directions API](https://developers.google.com/maps/documentation/directions)
+For issues or questions:
+- Check browser console for errors
+- Verify API keys and data sources
+- Review Google Maps API documentation
+- Check CSV data format
+
+## Credits
+
+- Data Source: SLTDA (Sri Lanka Tourism Development Authority)
+- Map Provider: Google Maps
+- Built with vanilla JavaScript for maximum compatibility
+
+---
+
+**Version**: 1.0.0  
+**Last Updated**: November 2024  
+**Maintainer**: Sarisara Development Team
